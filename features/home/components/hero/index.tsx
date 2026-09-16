@@ -8,7 +8,7 @@ import { Button } from '@/shared/components';
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid min-h-screen max-w-7xl content-center items-center gap-14 px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:px-16">
+    <section className="mx-auto grid max-w-7xl items-center gap-14 p-[5%] lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:p-[0%]">
       <div className="relative">
         <div
           aria-hidden="true"
@@ -55,10 +55,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      {/* IMAGE */}
       <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
-        {/* Elementos decorativos */}
         <div
           aria-hidden="true"
           className="absolute -top-8 -right-8 h-32 w-32 rounded-full bg-orange-400/70 blur-3xl"
@@ -69,7 +66,6 @@ export default function Hero() {
           className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-purple-500/60 blur-3xl"
         />
 
-        {/* Imagem */}
         <div className="relative overflow-hidden rounded-[2.5rem]">
           <img
             src="/img/hero.png"

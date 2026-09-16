@@ -1,3 +1,10 @@
+import { Gallery, Projects } from '@/features/project';
+
 export default function pageProjects() {
-  return <div>Projetos</div>;
+  return (
+    <div>
+      {/* <Gallery /> */}
+      <Projects />
+    </div>
+  );
 }

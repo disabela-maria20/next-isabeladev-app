@@ -19,8 +19,8 @@ const navigation = [
     label: 'Projetos',
   },
   {
-    href: '/experiencia',
-    label: 'Experiência',
+    href: '/blog',
+    label: 'Blog',
   },
   {
     href: '/contato',
@@ -66,7 +66,7 @@ export default function Sidebar() {
 
       <aside
         data-testid="sidebar"
-        className={`fixed top-0 left-0 z-50 h-screen w-[85vw] max-w-sm p-3 text-white transition-transform duration-500 ease-in-out lg:relative lg:w-full lg:max-w-none lg:translate-x-0 lg:p-0 ${
+        className={`fixed top-0 left-0 z-50 h-dvh w-[85vw] max-w-sm p-3 text-white transition-transform duration-500 ease-in-out lg:sticky lg:top-0 lg:h-dvh lg:w-full lg:max-w-none lg:translate-x-0 lg:self-start lg:p-0 ${
           isMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

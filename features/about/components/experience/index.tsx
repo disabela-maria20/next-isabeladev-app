@@ -1,16 +1,29 @@
-const experiences = [
+type ExperienceItem = {
+  company: string;
+  description?: string;
+  period: string;
+  role: string;
+};
+
+const experiences: ExperienceItem[] = [
   {
     company: 'Topaz',
+    description:
+      'Atuação na iniciativa de crédito do Banco do Povo, hoje presente em mais de 80% do estado de São Paulo.',
     period: 'Março 2025 — Atual',
     role: 'Desenvolvedora Front-End Pleno',
   },
   {
     company: 'Vibezz',
+    description:
+      'Desenvolvimento e manutenção de Plataformas usada por cinemas de todo o Brasil, ampliando o acesso a filmes e iniciativas culturais.',
     period: 'Junho 2023 — Março 2025',
     role: 'Desenvolvedora Front-End Pleno',
   },
   {
     company: 'Adventures.inc',
+    description:
+      'Atuação no primeiro ano da BrandLovrs (hoje Creator Ads), plataforma de publicidade que conecta marcas e criadores de conteúdo, hoje com mais de 200 mil criadores e 300 marcas cadastradas.',
     period: 'Abril 2021 — Abril 2023',
     role: 'Desenvolvedora Front-End',
   },
@@ -41,6 +54,10 @@ export default function Experience() {
               <p className="mt-2 text-lg font-bold text-white">{item.role}</p>
 
               <p className="text-sm text-white/80">{item.company}</p>
+
+              {item.description && (
+                <p className="mt-3 text-sm text-white/70">{item.description}</p>
+              )}
             </li>
           ))}
         </ul>

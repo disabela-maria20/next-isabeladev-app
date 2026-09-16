@@ -131,9 +131,7 @@ describe('Sidebar', () => {
 
     expect(screen.getByRole('link', { name: /projetos/i })).toBeInTheDocument();
 
-    expect(
-      screen.getByRole('link', { name: /experiência/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /blog/i })).toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: /contato/i })).toBeInTheDocument();
   });

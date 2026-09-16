@@ -37,10 +37,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <GoogleTagManager gtmId={GTM_ID} />
 
-      <body className="overflow-hidden">
-        <div className="grid min-h-screen lg:grid-cols-[256px_1fr]">
-          <Sidebar />
-          {/* Background decoration */}
+      <body className="overflow-x-hidden">
+        <div className="fixed z-0 h-dvh w-full overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"
@@ -48,10 +46,18 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-pink-500/10 blur-3xl"
+            className="pointer-events-none absolute -bottom-32 left-32 h-96 w-96 rounded-full bg-pink-500/10 blur-3xl"
           />
-          <main className="relative m-auto h-screen w-full overflow-x-hidden px-6 py-16 sm:px-10 lg:px-16">
-            {children}
+        </div>
+
+        <div className="grid min-h-dvh lg:grid-cols-[256px_1fr]">
+          <Sidebar />
+          {/* Background decoration */}
+
+          <main className="relative m-auto w-full p-[5%]">
+            <div className="mx-auto flex w-full max-w-7xl flex-1 items-center">
+              {children}
+            </div>
           </main>
         </div>
       </body>

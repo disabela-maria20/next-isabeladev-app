@@ -134,8 +134,10 @@ export default function Intro() {
 
           <blockquote className="mt-8 rounded-2xl bg-black px-6 py-5 text-sm text-white/80 italic">
             &ldquo;Desenvolvedora Front-End Pleno com 5 anos de experiência em
-            React.js, Next.js e TypeScript, atuando com arquitetura de micro
-            frontends e evolução de aplicações para o setor corporativo.&rdquo;
+            React.js, Next.js e TypeScript, contribuindo para projetos de grande
+            alcance — de uma iniciativa de crédito do governo de SP a grandes
+            redes de cinema e uma plataforma de marketing de
+            influenciadores.&rdquo;
           </blockquote>
 
           <div className="mt-8">

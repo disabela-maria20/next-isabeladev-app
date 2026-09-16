@@ -52,7 +52,7 @@ test.describe('Sidebar', () => {
 
     await expect(
       page.getByRole('link', {
-        name: /experiência/i,
+        name: /blog/i,
       }),
     ).toBeVisible();
 
