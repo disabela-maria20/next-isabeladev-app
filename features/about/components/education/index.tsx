@@ -1,26 +1,10 @@
-const education = [
-  {
-    course: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
-    institution: 'Faculdade de Tecnologia Carlos Drummond de Andrade',
-    period: 'Conclusão: 2021',
-  },
-  {
-    course: 'Técnico em Informática',
-    institution: 'ETEC Professor Aprígio Gonzaga',
-    period: 'Conclusão: 2019',
-  },
-];
+import { SectionTitle } from '@/shared/components';
+import { education } from '@/shared/data/profile';
 
 export default function Education() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-16">
-      <p className="font-sans text-sm font-medium text-black/60 italic">
-        Formação
-      </p>
-
-      <h2 className="mt-2 font-sans text-4xl font-extrabold tracking-[-0.03em] text-black uppercase sm:text-5xl">
-        Formação acadêmica
-      </h2>
+    <section className="mt-24 w-full">
+      <SectionTitle eyebrow="Formação" title="Formação acadêmica" />
 
       <ul className="mt-10 grid gap-8 sm:grid-cols-2">
         {education.map((item) => (

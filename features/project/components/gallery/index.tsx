@@ -1,4 +1,6 @@
-import { HiOutlinePhotograph } from 'react-icons/hi';
+import { HiOutlineArrowUpRight } from 'react-icons/hi2';
+
+import { SectionTitle } from '@/shared/components';
 
 type PortfolioItem = {
   id: number;
@@ -118,34 +120,29 @@ const portfolioItems: PortfolioItem[] = [
 
 export default function Gallery() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-16">
-      <p className="font-sans text-sm font-medium text-black/60 italic">
-        Portfólio
-      </p>
+    <section className="mt-24 w-full">
+      <SectionTitle eyebrow="Portfólio" title="Outros trabalhos" />
 
-      <h2 className="mt-2 font-sans text-4xl font-extrabold tracking-[-0.03em] text-black uppercase sm:text-5xl">
-        Projetos realizados
-      </h2>
-
-      <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid border-t border-black/10 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
         {portfolioItems.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="border-b border-black/10">
             <a
-              className="group block"
+              className="group flex items-center justify-between gap-4 py-5"
               href={item.link}
               rel="noreferrer"
               target="_blank"
             >
-              <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-black/5 to-black/10 transition-colors group-hover:from-black/10 group-hover:to-black/15">
-                {/* TODO: troque pelo screenshot real em {item.image} quando estiver disponível */}
-                <HiOutlinePhotograph className="text-3xl text-black/30" />
-              </div>
-
-              <p className="mt-3 text-sm font-bold text-black">{item.name}</p>
-
-              <span className="mt-1 inline-block rounded-full border border-black/15 px-3 py-1 text-xs text-black/60">
-                {item.technology}
+              <span>
+                <span className="block font-bold text-black">{item.name}</span>
+                <span className="mt-1 block text-xs tracking-[0.12em] text-black/50 uppercase">
+                  {item.technology}
+                </span>
               </span>
+
+              <HiOutlineArrowUpRight
+                aria-hidden="true"
+                className="shrink-0 text-xl text-black/40 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-600"
+              />
             </a>
           </li>
         ))}

@@ -3,7 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { HiOutlineMenu, HiOutlineX } from 'react-icons/hi';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { HiOutlineMail, HiOutlineMenu, HiOutlineX } from 'react-icons/hi';
+
+import { profile } from '@/shared/data/profile';
+
+const socialLinks = [
+  { href: profile.github, icon: FaGithub, label: 'GitHub' },
+  { href: profile.linkedin, icon: FaLinkedin, label: 'LinkedIn' },
+  { href: `mailto:${profile.email}`, icon: HiOutlineMail, label: 'E-mail' },
+];
 
 const navigation = [
   {
@@ -13,6 +22,10 @@ const navigation = [
   {
     href: '/sobre',
     label: 'Sobre mim',
+  },
+  {
+    href: '/especialidades',
+    label: 'Especialidades',
   },
   {
     href: '/projetos',
@@ -130,11 +143,25 @@ export default function Sidebar() {
             </ul>
           </nav>
 
-          <footer className="mt-auto">
+          <footer className="mt-auto pt-10">
+            <ul className="mb-6 flex gap-3">
+              {socialLinks.map(({ href, icon: Icon, label }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white hover:text-mauve-950"
+                  >
+                    <Icon className="text-base" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
             <div className="border-t border-white/10 pt-6">
-              <p className="font-sans text-xs text-white/50">
-                Front-end Developer
-              </p>
+              <p className="font-sans text-xs text-white/50">{profile.role}</p>
 
               <p className="mt-1 text-xs text-white/30">
                 © {new Date().getFullYear()}

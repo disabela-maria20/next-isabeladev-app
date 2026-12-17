@@ -1,41 +1,41 @@
-{
-  /* eslint-disable @next/next/no-img-element */
-}
-
+/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
+import {
+  HiOutlineArrowRight,
+  HiOutlineMail,
+  HiOutlinePhone,
+} from 'react-icons/hi';
 
 import { Button } from '@/shared/components';
+import { profile } from '@/shared/data/profile';
+
+const stack = ['React', 'Next.js', 'TypeScript', 'Vue.js', 'Micro Frontends'];
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-14 p-[5%] lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:p-[0%]">
+    <section className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
       <div className="relative">
-        <div
-          aria-hidden="true"
-          className="relative before:absolute before:-top-10 before:-left-10 before:z-0 before:h-40 before:w-40 before:bg-[url('/img/vector.png')] before:bg-contain before:bg-center before:bg-no-repeat before:content-['']"
-        >
-          <h1 className="relative z-10 max-w-5xl font-sans text-[4.5rem] leading-[0.82] font-light tracking-[-0.06em] text-black uppercase sm:text-[6.5rem] md:text-7xl">
+        <div className="relative before:absolute before:-top-10 before:-left-10 before:z-0 before:h-40 before:w-40 before:bg-[url('/img/vector.png')] before:bg-contain before:bg-center before:bg-no-repeat before:content-['']">
+          <h1 className="relative z-10 max-w-5xl font-sans text-[3.25rem] leading-[0.86] font-light tracking-[-0.06em] text-black uppercase sm:text-[5rem] md:text-7xl">
             <span className="block">Meu nome é</span>
 
-            <span className="block">
-              <span className="font-extrabold">Isabela M.</span>
-            </span>
+            <span className="block font-extrabold">Isabela M.</span>
 
             <span className="block font-extrabold">Ribeiro...</span>
           </h1>
 
-          <div className="relative z-10 mt-8 max-w-md sm:mt-10">
-            <p className="font-sans text-sm font-medium text-black italic sm:text-base">
-              Front-end Developer de{' '}
-              <strong className="font-extrabold italic">
-                São Paulo, Brasil
-              </strong>
-            </p>
-          </div>
+          <p className="relative z-10 mt-8 max-w-md font-sans text-sm font-medium text-black italic sm:mt-10 sm:text-base">
+            <strong className="font-extrabold">{profile.role}</strong> em São
+            Paulo, Brasil
+          </p>
 
           <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3">
-            <Button>
-              <span>Entre em contato</span>
+            <Button
+              href="/contato"
+              rightIcon={<HiOutlineArrowRight />}
+              gtmEvent={{ cta_location: 'home_hero', event: 'cta_contact' }}
+            >
+              Vamos conversar
             </Button>
 
             <Link
@@ -46,15 +46,32 @@ export default function Hero() {
             </Link>
           </div>
 
-          {/* Stack */}
-          <div className="relative z-10 mt-16 flex flex-wrap gap-x-6 gap-y-2 text-xs tracking-[0.15em] text-black/40 uppercase">
-            <span>React</span>
-            <span>Next.js</span>
-            <span>TypeScript</span>
-            <span>Tailwind CSS</span>
+          <div className="relative z-10 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-black/70">
+            <a
+              href={profile.phoneHref}
+              className="inline-flex items-center gap-2 transition-colors hover:text-black"
+            >
+              <HiOutlinePhone className="text-lg" />
+              {profile.phone}
+            </a>
+
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-black"
+            >
+              <HiOutlineMail className="text-lg" />
+              {profile.email}
+            </a>
           </div>
+
+          <ul className="relative z-10 mt-12 flex flex-wrap gap-x-6 gap-y-2 text-xs tracking-[0.15em] text-black/40 uppercase">
+            {stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </div>
+
       <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
         <div
           aria-hidden="true"
@@ -69,7 +86,7 @@ export default function Hero() {
         <div className="relative overflow-hidden rounded-[2.5rem]">
           <img
             src="/img/hero.png"
-            alt="Isabela Ribeiro"
+            alt="Ilustração de um notebook com código na tela"
             className="block w-full"
           />
         </div>

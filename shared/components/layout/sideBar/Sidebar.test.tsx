@@ -129,6 +129,10 @@ describe('Sidebar', () => {
       screen.getByRole('link', { name: /sobre mim/i }),
     ).toBeInTheDocument();
 
+    expect(
+      screen.getByRole('link', { name: /especialidades/i }),
+    ).toBeInTheDocument();
+
     expect(screen.getByRole('link', { name: /projetos/i })).toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: /blog/i })).toBeInTheDocument();
@@ -146,5 +150,24 @@ describe('Sidebar', () => {
         name: /projetos/i,
       }),
     ).toHaveClass('translate-x-2');
+  });
+
+  it('deve renderizar os links sociais', () => {
+    render(<Sidebar />);
+
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/disabela-maria20',
+    );
+
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://linkedin.com/in/isabela-maria-ribeiro',
+    );
+
+    expect(screen.getByRole('link', { name: 'E-mail' })).toHaveAttribute(
+      'href',
+      'mailto:dev@isabelamribeiro.com.br',
+    );
   });
 });

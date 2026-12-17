@@ -1,97 +1,52 @@
-'use client';
+import { SectionTitle } from '@/shared/components';
+import { caseStudies } from '@/shared/data/profile';
 
-import { useState } from 'react';
-import { HiMinus, HiPlus } from 'react-icons/hi';
-
-type ProjectItem = {
-  company: string;
-  description: string;
-  detail: string;
-  period: string;
-  stack: string[];
-  title: string;
-};
-
-const projects: ProjectItem[] = [
-  {
-    company: 'Topaz',
-    description:
-      'Iniciativa de crédito do Banco do Povo Paulista, programa do governo de SP hoje presente em mais de 80% dos municípios do estado.',
-    detail:
-      'Atuação no desenvolvimento Front-End da plataforma, contribuindo com arquitetura de micro frontends (Single-SPA), componentes reutilizáveis e integração com APIs REST — com foco em estabilidade e qualidade das entregas.',
-    period: 'Março 2025 — Atual',
-    stack: ['React.js', 'TypeScript', 'Single-SPA', 'APIs REST'],
-    title: 'Banco do Povo Paulista',
-  },
+const accents = [
+  'from-purple-500 to-pink-500',
+  'from-pink-500 to-orange-400',
+  'from-orange-400 to-purple-500',
+  'from-purple-600 to-orange-400',
 ];
 
 export default function Projects() {
-  const [openIndex, setOpenIndex] = useState<null | number>(0);
-
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-16">
-      <p className="font-sans text-sm font-medium text-black/60 italic">
-        Case em destaque
-      </p>
+    <section className="w-full">
+      <SectionTitle as="h1" eyebrow="Trabalhos" title="Projetos recentes" />
 
-      <h2 className="mt-2 font-sans text-4xl font-extrabold tracking-[-0.03em] text-black uppercase sm:text-5xl">
-        Impacto real
-      </h2>
-
-      <ul className="mt-10 divide-y divide-black/10 border-t border-black/10">
-        {projects.map((item, index) => {
-          const isOpen = openIndex === index;
-
-          return (
-            <li key={item.title} className="py-8">
-              <button
-                aria-expanded={isOpen}
-                className="flex w-full items-start justify-between gap-8 text-left"
-                type="button"
-                onClick={() => setOpenIndex(isOpen ? null : index)}
-              >
-                <div className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-
-                  <div>
-                    <p className="font-sans text-xl font-extrabold tracking-[-0.01em] text-black uppercase sm:text-2xl">
-                      {item.title}
-                    </p>
-
-                    <p className="mt-1 text-sm text-black/50">
-                      {item.company} · {item.period}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="mt-1 shrink-0 text-black/70">
-                  {isOpen ? <HiMinus size={20} /> : <HiPlus size={20} />}
-                </span>
-              </button>
-
-              <p className="mt-4 max-w-2xl pl-5 text-sm text-black/70">
-                {item.description}
+      <ul className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2">
+        {caseStudies.map((item, index) => (
+          <li
+            key={item.title}
+            className="grid grid-cols-[1fr_1.1fr] items-center gap-6"
+          >
+            <div>
+              <p className="text-xs font-medium text-black/50 italic">
+                {item.company}
               </p>
 
-              {isOpen && (
-                <div className="mt-4 max-w-2xl pl-5">
-                  <p className="text-sm text-black/70">{item.detail}</p>
+              <p className="mt-2 font-sans text-2xl leading-tight font-extrabold text-black">
+                {item.title}
+              </p>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {item.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-black/15 px-3 py-1 text-xs text-black/70"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </li>
-          );
-        })}
+              <p className="mt-3 text-sm text-black/70">{item.description}</p>
+            </div>
+
+            <div
+              className={`flex aspect-[4/3] flex-col justify-end rounded-2xl bg-gradient-to-br p-4 ${accents[index % accents.length]}`}
+            >
+              <ul className="flex flex-wrap gap-1.5">
+                {item.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
       </ul>
     </section>
   );

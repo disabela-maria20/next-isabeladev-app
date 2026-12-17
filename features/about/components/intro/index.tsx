@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import {
   HiOutlineDownload,
@@ -6,141 +7,55 @@ import {
   HiOutlinePhone,
 } from 'react-icons/hi';
 
-import { Button } from '@/shared/components';
+import { Button, SectionTitle } from '@/shared/components';
+import { profile } from '@/shared/data/profile';
 
 const contactInfo = [
+  { href: profile.phoneHref, icon: HiOutlinePhone, label: profile.phone },
   {
-    href: 'tel:+5511955905953',
-    icon: HiOutlinePhone,
-    label: '(11) 95590-5953',
-  },
-  {
-    href: 'mailto:dev@isabelamribeiro.com.br',
+    href: `mailto:${profile.email}`,
     icon: HiOutlineMail,
-    label: 'dev@isabelamribeiro.com.br',
+    label: profile.email,
   },
+  { href: profile.github, icon: FaGithub, label: 'disabela-maria20' },
+  { href: profile.linkedin, icon: FaLinkedin, label: 'isabela-maria-ribeiro' },
 ];
 
-const socialLinks = [
-  {
-    href: 'https://github.com/disabela-maria20',
-    icon: FaGithub,
-    label: 'GitHub',
-  },
-  {
-    href: 'https://linkedin.com/in/isabela-maria-ribeiro',
-    icon: FaLinkedin,
-    label: 'LinkedIn',
-  },
+const stats = [
+  { label: 'anos de experiência', value: '5+' },
+  { label: 'empresas de tecnologia', value: '3' },
 ];
 
 export default function Intro() {
   return (
-    <section>
-      <p className="font-sans text-sm font-medium text-black/60 italic">
-        Prazer em te conhecer!
-      </p>
+    <section className="w-full">
+      <SectionTitle as="h1" eyebrow="Prazer em te conhecer" title="Sobre mim" />
 
-      <h1 className="mt-2 font-sans text-5xl leading-[0.9] font-light tracking-[-0.04em] text-black uppercase sm:text-6xl">
-        Sobre <span className="font-extrabold">mim</span>
-      </h1>
-      <section className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20 lg:px-16">
+      <div className="mt-12 grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         {/* FOTO */}
-        <div className="relative mx-auto w-full max-w-xs">
-          <div
-            aria-hidden="true"
-            className="absolute -top-6 -right-6 h-28 w-28 rounded-full bg-orange-400/70 blur-3xl"
-          />
+        <div className="text-center">
+          <div className="relative mx-auto aspect-square w-full max-w-xs">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400"
+            />
 
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-purple-500/60 blur-3xl"
-          />
-
-          <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 shadow-xl">
-            {/* TODO: troque pelo componente Image do next/image com a sua foto quando tiver uma (ex.: public/img/sobre.png) */}
-            <span className="font-sans text-7xl font-extrabold text-white/90">
-              IR
-            </span>
+            <img
+              src="/img/hero.png"
+              alt=""
+              className="relative h-full w-full rounded-full object-cover object-top"
+            />
           </div>
 
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black px-5 py-2 text-xs font-medium tracking-[0.1em] text-white uppercase shadow-lg">
-            5+ anos de experiência
-          </div>
-        </div>
+          <p className="mt-8 font-sans text-2xl font-extrabold text-purple-600 uppercase">
+            {profile.name}
+          </p>
 
-        {/* CONTEÚDO */}
-        <div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-black/70">
-            <span className="inline-flex items-center gap-2">
-              <HiOutlineLocationMarker className="text-lg" />
-              São Paulo, Brasil
-            </span>
+          <p className="mt-1 text-sm text-black/70 italic">
+            <strong className="font-bold">{profile.role}</strong> em São Paulo
+          </p>
 
-            <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-black/30" />
-              Desenvolvedora Front-End Pleno
-            </span>
-
-            {contactInfo.map(({ href, icon: Icon, label }) => (
-              <a
-                key={href}
-                href={href}
-                className="inline-flex items-center gap-2 transition-colors hover:text-black"
-              >
-                <Icon className="text-lg" />
-                {label}
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-6 flex items-center gap-4">
-            {socialLinks.map(({ href, icon: Icon, label }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 text-black/70 transition-colors hover:border-black/40 hover:text-black"
-              >
-                <Icon className="text-base" />
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            <div>
-              <p className="font-sans text-xs tracking-[0.15em] text-black/40 uppercase">
-                Stack principal
-              </p>
-
-              <p className="mt-2 text-sm text-black/70">
-                React.js, Next.js, TypeScript e Vue.js.
-              </p>
-            </div>
-
-            <div>
-              <p className="font-sans text-xs tracking-[0.15em] text-black/40 uppercase">
-                Como eu trabalho
-              </p>
-
-              <p className="mt-2 text-sm text-black/70">
-                Componentização de interfaces, arquitetura de micro frontends e
-                integração com APIs REST, sempre com foco em qualidade.
-              </p>
-            </div>
-          </div>
-
-          <blockquote className="mt-8 rounded-2xl bg-black px-6 py-5 text-sm text-white/80 italic">
-            &ldquo;Desenvolvedora Front-End Pleno com 5 anos de experiência em
-            React.js, Next.js e TypeScript, contribuindo para projetos de grande
-            alcance — de uma iniciativa de crédito do governo de SP a grandes
-            redes de cinema e uma plataforma de marketing de
-            influenciadores.&rdquo;
-          </blockquote>
-
-          <div className="mt-8">
+          <div className="mt-6 flex justify-center">
             <Button
               href="/cv.pdf"
               variant="secondary"
@@ -151,7 +66,71 @@ export default function Intro() {
             </Button>
           </div>
         </div>
-      </section>
+
+        {/* CONTEÚDO */}
+        <div>
+          <ul className="grid gap-4 text-sm text-black/70 sm:grid-cols-2">
+            {contactInfo.map(({ href, icon: Icon, label }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-3 transition-colors hover:text-black"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/5">
+                    <Icon className="text-base" />
+                  </span>
+                  {label}
+                </a>
+              </li>
+            ))}
+
+            <li className="inline-flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/5">
+                <HiOutlineLocationMarker className="text-base" />
+              </span>
+              {profile.location}
+            </li>
+          </ul>
+
+          <div className="mt-10 grid gap-8 border-t border-black/10 pt-10 sm:grid-cols-2">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex items-center gap-4">
+                <span className="font-sans text-5xl font-extrabold text-orange-500">
+                  {stat.value}
+                </span>
+                <span className="max-w-[8rem] text-sm leading-tight font-semibold text-black uppercase">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <p className="text-sm text-black/70">
+              Trabalho com <strong>React.js, Next.js, TypeScript</strong> e
+              Vue.js, criando interfaces componentizadas e integradas a APIs
+              REST.
+            </p>
+
+            <p className="text-sm text-black/70">
+              Perfil autônomo, colaborativo e orientado a resultados, com
+              experiência em times ágeis e arquitetura de micro frontends.
+            </p>
+          </div>
+
+          <blockquote className="mt-10 rounded-2xl bg-black px-8 py-6 font-sans text-base text-white italic">
+            <span
+              aria-hidden="true"
+              className="mr-2 align-top font-serif text-3xl text-white/40"
+            >
+              &ldquo;
+            </span>
+            {profile.summary}
+          </blockquote>
+        </div>
+      </div>
     </section>
   );
 }
