@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "features/about/components/intro/index.tsx"
+        ],
+        "createdAt": "2026-12-17T12:28:34.864Z",
+        "reason": "Purple-to-orange palette comes from the Figma portfolio template the user asked to implement"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "features/project/components/projects/index.tsx"
+        ],
+        "createdAt": "2026-12-17T12:28:34.980Z",
+        "reason": "Purple-to-orange palette comes from the Figma portfolio template the user asked to implement"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "app/contato/page.tsx"
+        ],
+        "createdAt": "2026-12-17T12:28:35.089Z",
+        "reason": "Purple-to-orange palette comes from the Figma portfolio template the user asked to implement"
+      }
+    ]
+  }
+}

@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright reports
+/test-results/*/
+
+# impeccable design hook cache
+.impeccable/hook.cache.json
