@@ -110,8 +110,8 @@ export default function Intro() {
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             <p className="text-sm text-black/70">
               Trabalho com <strong>React.js, Next.js, TypeScript</strong> e
-              Vue.js, criando interfaces componentizadas e integradas a APIs
-              REST.
+              Vue.js, com Node.js (BFF) e AWS para integrar e publicar
+              as aplicações.
             </p>
 
             <p className="text-sm text-black/70">

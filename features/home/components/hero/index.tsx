@@ -9,7 +9,14 @@ import {
 import { Button } from '@/shared/components';
 import { profile } from '@/shared/data/profile';
 
-const stack = ['React', 'Next.js', 'TypeScript', 'Vue.js', 'Micro Frontends'];
+const stack = [
+  'React',
+  'Next.js',
+  'TypeScript',
+  'Node.js',
+  'Micro Frontends',
+  'AWS',
+];
 
 export default function Hero() {
   return (

@@ -10,7 +10,7 @@ export const profile = {
   phoneHref: 'tel:+5511955905953',
   role: 'Desenvolvedora Front-End Pleno',
   summary:
-    'Desenvolvedora Front-End Pleno com 5 anos de experiência em React.js, Next.js e TypeScript, unindo arquitetura de micro frontends a foco em qualidade e performance. Já contribuí para projetos de grande alcance, de uma iniciativa de crédito do governo de São Paulo a redes como Cinemark e IMAX e uma plataforma de marketing de influenciadores.',
+    'Desenvolvedora Front-End Pleno com 5 anos de experiência em React.js, Next.js e TypeScript, unindo arquitetura de micro frontends a foco em qualidade e performance, com conhecimentos em Node.js (BFF) e AWS. Já contribuí para projetos de grande alcance, de uma iniciativa de crédito do governo de São Paulo a redes como Cinemark e IMAX e uma plataforma de marketing de influenciadores.',
 };
 
 export type ExperienceItem = {
@@ -83,15 +83,19 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
   {
     description:
-      'Interfaces rápidas, acessíveis e bem tipadas, do layout à integração com dados.',
+      'Interfaces rápidas, acessíveis e bem tipadas, com SSR, SSG e App Router no Next.js e estilização com Tailwind CSS e Styled Components.',
     items: [
       'React.js',
       'Next.js',
+      'SSR e SSG',
+      'App Router',
       'TypeScript',
-      'JavaScript',
+      'JavaScript (ES6+)',
       'Vue.js',
       'HTML5',
       'CSS3',
+      'Tailwind CSS',
+      'Styled Components',
     ],
     title: 'Front-End',
   },
@@ -110,30 +114,82 @@ export const skills: SkillGroup[] = [
   },
   {
     description:
-      'Conexão de interfaces com back-ends e serviços externos por meio de APIs REST.',
-    items: ['APIs REST'],
-    title: 'Integrações',
+      'Performance, responsividade, compatibilidade entre navegadores e SEO técnico, com boas práticas de UI/UX.',
+    items: [
+      'Otimização de Performance',
+      'Responsividade',
+      'Cross-browser',
+      'SEO Técnico',
+      'UI/UX',
+    ],
+    title: 'Performance e experiência',
   },
   {
     description:
-      'Fluxo de trabalho previsível, revisão de código e correção de bugs com boas práticas.',
+      'Node.js e BFF, serviços e rotas de API, autenticação e fundamentos de back-end.',
     items: [
+      'Node.js',
+      'npm / yarn',
+      'BFF (Backend for Frontend)',
+      'Rotas de API',
+      'APIs REST',
+      'Autenticação',
+      'Status Codes',
+      'Cliente-Servidor',
+      'Bancos de Dados',
+    ],
+    title: 'Back-end e integrações',
+  },
+  {
+    description:
+      'Deploy e hospedagem de aplicações em nuvem com serviços da AWS e pipelines de CI/CD.',
+    items: [
+      'AWS S3',
+      'CloudFront',
+      'Amplify',
+      'EC2',
+      'CI/CD',
+      'Deploy',
+      'Hospedagem em Nuvem',
+    ],
+    title: 'Cloud e CI/CD',
+  },
+  {
+    description:
+      'Testes automatizados, fluxo de trabalho colaborativo e revisão de código com boas práticas.',
+    items: [
+      'Jest',
+      'React Testing Library',
+      'Cypress',
+      'Playwright',
       'Git',
       'GitFlow',
       'Code Review',
       'Manutenção e Correção de Bugs',
       'Boas Práticas',
     ],
-    title: 'Qualidade',
+    title: 'Qualidade e testes',
   },
   {
     description:
-      'Times ágeis, do refinamento no Jira à leitura de protótipos no Figma e Adobe XD.',
+      'Ferramentas de IA aplicadas ao dia a dia do desenvolvimento e desenvolvimento orientado a especificações.',
+    items: [
+      'GitHub Copilot',
+      'Cursor',
+      'Claude Code',
+      'SDD (Spec-Driven Development)',
+    ],
+    title: 'IA no desenvolvimento',
+  },
+  {
+    description:
+      'Times ágeis com Scrum e Kanban, do refinamento no Jira ao design de interfaces no Figma e Adobe XD.',
     items: [
       'UI Design',
       'Figma',
       'Adobe XD',
       'Scrum',
+      'Kanban',
       'Agile',
       'Jira',
       'WordPress',
