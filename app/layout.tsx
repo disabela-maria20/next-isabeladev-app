@@ -1,13 +1,14 @@
 import './globals.css';
 
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import { GoogleTagManager } from '@next/third-parties/google';
 import type { Metadata } from 'next';
 import { IBM_Plex_Sans, IBM_Plex_Serif } from 'next/font/google';
 
+import ClickTracker from '@/shared/components/analytics';
 import { Sidebar } from '@/shared/components/layout';
 
+// O GA4 é carregado pela tag do Google dentro do container do GTM.
 const GTM_ID = 'GTM-MHW6F6GN';
-const GA_MEASUREMENT_ID = 'G-RRHGHE8313';
 
 const ibmPlexSerif = IBM_Plex_Serif({
   subsets: ['latin'],
@@ -60,9 +61,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             </div>
           </main>
         </div>
-      </body>
 
-      <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+        <ClickTracker />
+      </body>
     </html>
   );
 }

@@ -20,7 +20,10 @@ const stack = [
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+    <section
+      data-track-location="home_hero"
+      className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20"
+    >
       <div className="relative">
         <div className="relative before:absolute before:-top-10 before:-left-10 before:z-0 before:h-40 before:w-40 before:bg-[url('/img/vector.png')] before:bg-contain before:bg-center before:bg-no-repeat before:content-['']">
           <h1 className="relative z-10 max-w-5xl font-sans text-[3.25rem] leading-[0.86] font-light tracking-[-0.06em] text-black uppercase sm:text-[5rem] md:text-7xl">
@@ -37,11 +40,7 @@ export default function Hero() {
           </p>
 
           <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              href="/contato"
-              rightIcon={<HiOutlineArrowRight />}
-              gtmEvent={{ cta_location: 'home_hero', event: 'cta_contact' }}
-            >
+            <Button href="/contato" rightIcon={<HiOutlineArrowRight />}>
               Vamos conversar
             </Button>
 

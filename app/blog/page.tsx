@@ -18,7 +18,7 @@ const upcomingTopics = [
 
 export default function pageBlog() {
   return (
-    <section className="w-full">
+    <section className="w-full" data-track-location="blog">
       <SectionTitle as="h1" eyebrow="Blog" title="Leia meu blog" />
 
       <p className="mt-6 max-w-xl text-sm text-black/70">

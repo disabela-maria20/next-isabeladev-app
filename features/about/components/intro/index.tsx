@@ -28,7 +28,7 @@ const stats = [
 
 export default function Intro() {
   return (
-    <section className="w-full">
+    <section className="w-full" data-track-location="about_intro">
       <SectionTitle as="h1" eyebrow="Prazer em te conhecer" title="Sobre mim" />
 
       <div className="mt-12 grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -60,7 +60,6 @@ export default function Intro() {
               href="/cv.pdf"
               variant="secondary"
               rightIcon={<HiOutlineDownload />}
-              gtmEvent={{ cta_location: 'about_intro', event: 'cv_download' }}
             >
               Baixar currículo
             </Button>
@@ -110,8 +109,8 @@ export default function Intro() {
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             <p className="text-sm text-black/70">
               Trabalho com <strong>React.js, Next.js, TypeScript</strong> e
-              Vue.js, com Node.js (BFF) e AWS para integrar e publicar
-              as aplicações.
+              Vue.js, com Node.js (BFF) e AWS para integrar e publicar as
+              aplicações.
             </p>
 
             <p className="text-sm text-black/70">

@@ -3,11 +3,6 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
-type GTMEvent = {
-  event: string;
-  [key: string]: unknown;
-};
-
 type ButtonProps = {
   children: ReactNode;
   href?: string;
@@ -17,17 +12,11 @@ type ButtonProps = {
   variant?: 'primary' | 'secondary';
   className?: string;
   type?: 'button' | 'submit' | 'reset';
-
-  /**
-   * Evento enviado para o Google Tag Manager
-   */
-  gtmEvent?: GTMEvent;
 };
 
 export default function Button({
   children,
   className = '',
-  gtmEvent,
   href,
   leftIcon,
   onClick,
@@ -45,20 +34,6 @@ export default function Button({
 
   const styles = `${baseStyles} ${variants[variant]} ${className}`;
 
-  const handleClick = () => {
-    if (gtmEvent && typeof window !== 'undefined') {
-      const windowWithDataLayer = window as Window & {
-        dataLayer?: GTMEvent[];
-      };
-
-      windowWithDataLayer.dataLayer = windowWithDataLayer.dataLayer || [];
-
-      windowWithDataLayer.dataLayer.push(gtmEvent);
-    }
-
-    onClick?.();
-  };
-
   const content = (
     <>
       {leftIcon && (
@@ -75,14 +50,14 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={styles} onClick={handleClick}>
+      <Link href={href} className={styles} onClick={onClick}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={handleClick} className={styles}>
+    <button type={type} onClick={onClick} className={styles}>
       {content}
     </button>
   );

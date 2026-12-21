@@ -17,7 +17,7 @@ const socialLinks = [
 
 export default function pageContact() {
   return (
-    <section className="w-full">
+    <section className="w-full" data-track-location="contact">
       <div>
         <SectionTitle as="h1" eyebrow="Contato" title="Fale comigo" />
 

@@ -120,7 +120,7 @@ const portfolioItems: PortfolioItem[] = [
 
 export default function Gallery() {
   return (
-    <section className="mt-24 w-full">
+    <section className="mt-24 w-full" data-track-location="projects_gallery">
       <SectionTitle eyebrow="Portfólio" title="Outros trabalhos" />
 
       <ul className="mt-10 grid border-t border-black/10 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
@@ -128,6 +128,7 @@ export default function Gallery() {
           <li key={item.id} className="border-b border-black/10">
             <a
               className="group flex items-center justify-between gap-4 py-5"
+              data-track-project={item.name}
               href={item.link}
               rel="noreferrer"
               target="_blank"

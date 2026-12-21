@@ -5,9 +5,20 @@ import { HiMinus, HiPlus } from 'react-icons/hi';
 
 import { SectionTitle } from '@/shared/components';
 import { skills } from '@/shared/data/profile';
+import { trackEvent } from '@/shared/utils/gtm';
 
 export default function Specialties() {
   const [openIndex, setOpenIndex] = useState<null | number>(0);
+
+  const toggleGroup = (index: number) => {
+    const isOpen = openIndex === index;
+
+    if (!isOpen) {
+      trackEvent({ event: 'skill_open', skill_name: skills[index].title });
+    }
+
+    setOpenIndex(isOpen ? null : index);
+  };
 
   return (
     <section className="w-full">
@@ -28,7 +39,7 @@ export default function Specialties() {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(isOpen ? null : index)}
+                onClick={() => toggleGroup(index)}
                 className="relative grid w-full cursor-pointer items-center gap-4 py-7 pr-8 text-left md:grid-cols-[0.9fr_1.1fr_auto] md:gap-10 md:pr-0"
               >
                 <span

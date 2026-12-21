@@ -5,7 +5,10 @@ import { experiences } from '@/shared/data/profile';
 
 export default function Experience() {
   return (
-    <section className="mt-24 w-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 px-6 py-14 sm:px-12 lg:py-20">
+    <section
+      data-track-location="about_experience"
+      className="mt-24 w-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 px-6 py-14 sm:px-12 lg:py-20"
+    >
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <SectionTitle
@@ -20,14 +23,7 @@ export default function Experience() {
           </p>
 
           <div className="mt-8">
-            <Button
-              href="/cv.pdf"
-              rightIcon={<HiOutlineDownload />}
-              gtmEvent={{
-                cta_location: 'about_experience',
-                event: 'cv_download',
-              }}
-            >
+            <Button href="/cv.pdf" rightIcon={<HiOutlineDownload />}>
               Baixar currículo
             </Button>
           </div>
