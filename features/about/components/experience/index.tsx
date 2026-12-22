@@ -18,7 +18,7 @@ export default function Experience() {
           />
 
           <p className="mt-6 max-w-sm text-sm text-white/90">
-            5 anos construindo produtos digitais para o setor bancário,
+            5 anos construindo produtos digitais, com projetos para
             entretenimento e marketing de influência.
           </p>
 

@@ -4,7 +4,7 @@ import { Gallery, Impact, Projects } from '@/features/project';
 
 export const metadata: Metadata = {
   description:
-    'Projetos de Isabela M. Ribeiro: Banco do Povo Paulista, Cinemark, IMAX, Diamond Films e BrandLovrs.',
+    'Projetos de Isabela M. Ribeiro: Cinemark, IMAX, Diamond Films e BrandLovrs.',
   title: 'Projetos | Isabela M. Ribeiro',
 };
 

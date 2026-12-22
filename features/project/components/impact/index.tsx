@@ -1,14 +1,10 @@
 const numbers = [
   {
-    label: 'dos municípios paulistas atendidos pelo Banco do Povo Paulista',
-    value: '80%+',
-  },
-  {
     label: 'criadores de conteúdo na BrandLovrs, hoje Creator Ads',
     value: '200 mil+',
   },
   {
-    label: 'marcas cadastradas na mesma plataforma',
+    label: 'marcas cadastradas na plataforma',
     value: '300+',
   },
 ];
@@ -24,7 +20,7 @@ export default function Impact() {
         Projetos de grande alcance
       </h2>
 
-      <ul className="mt-12 grid gap-10 sm:grid-cols-3">
+      <ul className="mt-12 grid gap-10 sm:grid-cols-2">
         {numbers.map((item) => (
           <li key={item.value}>
             <p className="font-sans text-5xl font-extrabold text-white">

@@ -13,11 +13,11 @@ export default function Projects() {
     <section className="w-full">
       <SectionTitle as="h1" eyebrow="Trabalhos" title="Projetos recentes" />
 
-      <ul className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2">
+      <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-3">
         {caseStudies.map((item, index) => (
           <li
             key={item.title}
-            className="grid grid-cols-[1fr_1.1fr] items-center gap-6"
+            className="flex flex-col-reverse justify-end gap-6"
           >
             <div>
               <p className="text-xs font-medium text-black/50 italic">

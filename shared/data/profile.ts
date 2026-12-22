@@ -10,7 +10,7 @@ export const profile = {
   phoneHref: 'tel:+5511955905953',
   role: 'Desenvolvedora Front-End Pleno',
   summary:
-    'Desenvolvedora Front-End Pleno com 5 anos de experiência em React.js, Next.js e TypeScript, unindo arquitetura de micro frontends a foco em qualidade e performance, com conhecimentos em Node.js (BFF) e AWS. Já contribuí para projetos de grande alcance, de uma iniciativa de crédito do governo de São Paulo a redes como Cinemark e IMAX e uma plataforma de marketing de influenciadores.',
+    'Desenvolvedora Front-End Pleno com 5 anos de experiência em React.js, Next.js e TypeScript, unindo arquitetura de micro frontends a foco em qualidade e performance, com conhecimentos em Node.js (BFF) e AWS. Já contribuí para projetos de grande alcance, de sites para redes como Cinemark e IMAX a uma plataforma de marketing de influenciadores.',
 };
 
 export type ExperienceItem = {
@@ -23,27 +23,15 @@ export type ExperienceItem = {
 
 export const experiences: ExperienceItem[] = [
   {
-    company: 'Topaz',
-    highlights: [
-      'Design de UI do projeto: criação das interfaces da plataforma, do layout no Figma à implementação.',
-      'Desenvolvimento e evolução de aplicações Front-End para o setor bancário com React.js, TypeScript e micro frontends (Single-SPA).',
-      'Componentes reutilizáveis para a componentização das interfaces da plataforma.',
-      'Integração com APIs REST, manutenção e modernização de aplicações existentes.',
-    ],
-    period: 'Mar 2025 — Atual',
-    role: 'Desenvolvedora Front-End Pleno',
-    summary:
-      'Iniciativa de crédito do Banco do Povo Paulista, programa do governo de SP presente em mais de 80% dos municípios paulistas.',
-  },
-  {
     company: 'Vibezz',
     highlights: [
-      'Sites, aplicações e interfaces com Next.js, TypeScript e Vue.js.',
+      'Desenvolvimento full stack de sites e aplicações com Next.js, TypeScript, Vue.js e Node.js.',
+      'Back-end em Node.js com fluxos de autenticação, envio de e-mails e rotas de API.',
       'Arquiteturas Front-End e componentes reutilizáveis para diferentes projetos.',
       'Integração com APIs REST e melhorias contínuas acompanhando publicações.',
     ],
-    period: 'Jun 2023 — Mar 2025',
-    role: 'Desenvolvedora Front-End Pleno',
+    period: 'Jun 2023 — Atual',
+    role: 'Desenvolvedora Full Stack Pleno',
     summary:
       'Sites para grandes redes de cinema, como Cinemark e IMAX, e campanhas do entretenimento com distribuidoras como a Diamond Films.',
   },
@@ -133,7 +121,8 @@ export const skills: SkillGroup[] = [
       'BFF (Backend for Frontend)',
       'Rotas de API',
       'APIs REST',
-      'Autenticação',
+      'Fluxos de Autenticação',
+      'Envio de E-mails',
       'Status Codes',
       'Cliente-Servidor',
       'Bancos de Dados',
@@ -207,13 +196,6 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
-  {
-    company: 'Topaz',
-    description:
-      'Plataforma de crédito do programa do governo de SP, presente em mais de 80% dos municípios paulistas. Atuo no design de UI e no desenvolvimento Front-End.',
-    stack: ['UI Design', 'React.js', 'TypeScript', 'Single-SPA'],
-    title: 'Banco do Povo Paulista',
-  },
   {
     company: 'Vibezz',
     description:

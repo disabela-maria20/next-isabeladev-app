@@ -23,7 +23,7 @@ const contactInfo = [
 
 const stats = [
   { label: 'anos de experiência', value: '5+' },
-  { label: 'empresas de tecnologia', value: '3' },
+  { label: 'empresas de tecnologia', value: '2' },
 ];
 
 export default function Intro() {
